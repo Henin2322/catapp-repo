@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch Timer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-sizing: border-box;
+      z-index: 1;
+    }
+
+    .header img {
+      height: 60px;
+    }
+
+    .header .center {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .timer-box {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      text-align: center;
+      width: 280px;
+      z-index: 1;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .time {
+      font-size: 28px; /* smaller timer size */
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #fff;
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    button {
+      font-family: 'Press Start 2P', cursive;
+      padding: 12px 20px;
+      margin: 8px;
+      border: 3px solid #000;
+      cursor: pointer;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 3px 3px 0 #000;
+      transition: transform 0.1s;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+
+    .start-btn { background-color: #3c8527; color: #fff; }
+    .stop-btn { background-color: #a32626; color: #fff; }
+    .reset-btn { background-color: #1e5ca4; color: #fff; }
+  </style>
+</head>
+<body>
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="background_video.mp4" type="video/mp4">
+  </video>
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="licet_logo.png" alt="Loyola Logo">
+    <div class="center">
+      <img src="loyola_header.png" alt="Loyola Header">
+    </div>
+    <img src="xplore_logo.png" alt="Xplore Logo">
+  </div>
+
+  <!-- MAIN HEADING
+  <div class="main-heading">
+    <img src="main_heading.png" alt="Main Heading">
+  </div> -->
+
+  <!-- TIMER -->
+  <div class="timer-box">
+    <div id="time" class="time">00:00:00</div>
+    <button class="start-btn" onclick="startTimer()">Start</button>
+    <button class="stop-btn" onclick="stopTimer()">Stop</button>
+    <button class="reset-btn" onclick="resetTimer()">Reset</button>
+  </div>
+
+  <script>
+    let stopwatch
+    let elapsedSeconds = 0
+    let isRunning = false
+
+    function updateDisplay() {
+      let hours = Math.floor(elapsedSeconds / 3600)
+      let minutes = Math.floor((elapsedSeconds % 3600) / 60)
+      let seconds = elapsedSeconds % 60
+      document.getElementById("time").innerText =
+        `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+    }
+
+    function startTimer() {
+      if (!isRunning) {
+        isRunning = true
+        stopwatch = setInterval(() => {
+          elapsedSeconds++
+          updateDisplay()
+        }, 1000)
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(stopwatch)
+      isRunning = false
+    }
+
+    function resetTimer() {
+      clearInterval(stopwatch)
+      isRunning = false
+      elapsedSeconds = 0
+      updateDisplay()
+    }
+
+    updateDisplay()
+  </script>
+</body>
+</html>
